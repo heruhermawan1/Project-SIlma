@@ -129,7 +129,7 @@ class HomeScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Halo, Fajar Pratama!',
+                      'Halo, Djoko!',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
@@ -540,7 +540,7 @@ class HomeScreen extends StatelessWidget {
                         border: Border.all(color: Colors.white38, width: 1),
                       ),
                       child: const Text(
-                        'KODE: SMASHHEMAT',
+                        'KODE: SILMAHEMAT',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 11,
@@ -610,9 +610,9 @@ class HomeScreen extends StatelessWidget {
           badge: 'Instant Book',
           name: 'GOR Silma Hall A Sport Center',
           address: 'Jl. Bintara 11 No. 18, Kota Bekasi',
-          features: ['Karpet Vinyl Taraflex (4 Lapangan)', 'Parkir Luas'],
+          features: ['Karpet Vinyl Taraflex (6 Lapangan)', 'Parkir Luas'],
           extra: 'Kantin & Shower',
-          price: 'Rp 65.000',
+          price: 'Rp 35.000',
           rating: '4.9',
           reviews: '120',
           slots: '3 Slot Tersedia Hari Ini',
@@ -623,11 +623,11 @@ class HomeScreen extends StatelessWidget {
           distance: '2.8 km',
           badge: 'BWF Grade',
           name: 'GOR Silma Hall B Sport Center',
-          address: 'Jl. Bintara 11 No. 16, Kota Bekasi',
+          address: 'Jalan Duren Sawit Raya, Jakarta Timur',
           features: ['Parquet Kayu BWF Standard (6 Lapangan)', 'AC Sentral'],
           extra: 'Pro Shop Raket',
-          price: 'Rp 80.000',
-          rating: '4.8',
+          price: 'Rp 60.000',
+          rating: '4.7',
           reviews: '185',
           slots: 'Slot Malam Terbatas',
           slotColor: AppColors.orangeAccent,

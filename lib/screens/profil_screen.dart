@@ -104,7 +104,7 @@ class ProfilScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Text('Fajar Pratama',
+                        const Text('Djoko Fezattirta',
                             style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 18,
@@ -123,7 +123,7 @@ class ProfilScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const Text('@fajar.smash • PB Garuda Smashers',
+                    const Text('@djoko.smash • PB Garuda Smashers',
                         style: TextStyle(
                             color: Colors.white70, fontSize: 11)),
                     const SizedBox(height: 6),

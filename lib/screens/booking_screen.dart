@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'pembayaran.dart';
 
 class BookingScreen extends StatefulWidget {
   const BookingScreen({super.key});
@@ -22,6 +23,8 @@ class _BookingScreenState extends State<BookingScreen> {
     {'day': 'JUM', 'date': '26', 'month': 'Okt'},
     {'day': 'SAB', 'date': '27', 'month': 'Okt'},
     {'day': 'MIN', 'date': '28', 'month': 'Okt'},
+    {'day': 'SEN', 'date': '29', 'month': 'Okt'},
+    {'day': 'SEL', 'date': '30', 'month': 'Okt'},
   ];
 
   final List<String> _courts = [
