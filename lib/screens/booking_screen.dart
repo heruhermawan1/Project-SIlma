@@ -30,7 +30,7 @@ class _BookingScreenState extends State<BookingScreen> {
   final List<String> _courts = [
     'Semua Lapangan',
     'Lapangan 1 (Vinyl)',
-    'Lapangan 2 (V...',
+    'Lapangan 2 (Vinyl)',
   ];
 
   @override
@@ -46,46 +46,37 @@ class _BookingScreenState extends State<BookingScreen> {
         ),
         title: Row(
           children: [
-            Column(
+            Container(
+              width: 28,
+              height: 28,
+              decoration: BoxDecoration(
+                color: AppColors.greenLight,
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: const Icon(
+                Icons.sports_tennis,
+                color: AppColors.primary,
+                size: 16,
+              ),
+            ),
+            const SizedBox(width: 6),
+            const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: AppColors.greenLight,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: const Icon(
-                        Icons.sports_tennis,
-                        color: AppColors.primary,
-                        size: 16,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    const Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'MySILMA',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.textDark,
-                          ),
-                        ),
-                        Text(
-                          'Kota Bekasi ▾',
-                          style: TextStyle(
-                            fontSize: 10,
-                            color: AppColors.textGrey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                Text(
+                  'MySILMA',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textDark,
+                  ),
+                ),
+                Text(
+                  'Kota Bekasi ▾',
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: AppColors.textGrey,
+                  ),
                 ),
               ],
             ),
@@ -120,7 +111,11 @@ class _BookingScreenState extends State<BookingScreen> {
             child: CircleAvatar(
               radius: 16,
               backgroundColor: AppColors.greenLight,
-              child: Icon(Icons.person, color: AppColors.primary, size: 18),
+              child: Icon(
+                Icons.person,
+                color: AppColors.primary,
+                size: 18,
+              ),
             ),
           ),
         ],
@@ -195,12 +190,17 @@ class _BookingScreenState extends State<BookingScreen> {
                   const Text(
                     '4 Court Standar BWF • AC & Shower',
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textGrey,
+                    ),
                   ),
                 ],
               ),
             ),
+
             const SizedBox(height: 8),
+
             // Date Picker
             Container(
               color: AppColors.white,
@@ -234,6 +234,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     children: List.generate(_days.length, (i) {
                       final d = _days[i];
                       final sel = i == _selectedDay;
+
                       return GestureDetector(
                         onTap: () => setState(() => _selectedDay = i),
                         child: Container(
@@ -289,7 +290,9 @@ class _BookingScreenState extends State<BookingScreen> {
                 ],
               ),
             ),
+
             const SizedBox(height: 8),
+
             // Court Filter
             Container(
               color: AppColors.white,
@@ -309,6 +312,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     const SizedBox(width: 8),
                     ...List.generate(_courts.length, (i) {
                       final sel = i == _selectedCourt;
+
                       return GestureDetector(
                         onTap: () => setState(() => _selectedCourt = i),
                         child: Container(
@@ -318,7 +322,9 @@ class _BookingScreenState extends State<BookingScreen> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: sel ? AppColors.primary : AppColors.white,
+                            color: sel
+                                ? AppColors.primary
+                                : AppColors.white,
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
                               color: sel
@@ -330,7 +336,9 @@ class _BookingScreenState extends State<BookingScreen> {
                             _courts[i],
                             style: TextStyle(
                               fontSize: 12,
-                              color: sel ? Colors.white : AppColors.textDark,
+                              color: sel
+                                  ? Colors.white
+                                  : AppColors.textDark,
                               fontWeight: sel
                                   ? FontWeight.bold
                                   : FontWeight.normal,
@@ -343,10 +351,15 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
               ),
             ),
+
             const SizedBox(height: 8),
+
             // Slot Legend
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 8,
+              ),
               child: Row(
                 children: [
                   _legendItem(
@@ -364,7 +377,7 @@ class _BookingScreenState extends State<BookingScreen> {
                   _legendItem(
                     AppColors.borderGrey,
                     AppColors.textGrey,
-                    '  Tarif',
+                    'Tarif',
                   ),
                   const SizedBox(width: 12),
                   _legendItem(
@@ -375,11 +388,15 @@ class _BookingScreenState extends State<BookingScreen> {
                 ],
               ),
             ),
+
             // Slots
             _buildSlotSection(context),
+
             const SizedBox(height: 8),
+
             // Add-ons
             _buildAddOns(),
+
             const SizedBox(height: 80),
           ],
         ),
@@ -400,7 +417,10 @@ class _BookingScreenState extends State<BookingScreen> {
           ),
         ),
         const SizedBox(width: 4),
-        Text(label, style: TextStyle(fontSize: 10, color: textColor)),
+        Text(
+          label,
+          style: TextStyle(fontSize: 10, color: textColor),
+        ),
       ],
     );
   }
@@ -469,8 +489,8 @@ class _BookingScreenState extends State<BookingScreen> {
               title.contains('Pagi')
                   ? Icons.wb_sunny_outlined
                   : title.contains('Siang')
-                  ? Icons.wb_sunny
-                  : Icons.nights_stay_outlined,
+                      ? Icons.wb_sunny
+                      : Icons.nights_stay_outlined,
               size: 14,
               color: title.contains('Malam')
                   ? AppColors.primary
@@ -487,13 +507,16 @@ class _BookingScreenState extends State<BookingScreen> {
             ),
             const Spacer(),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 6,
+                vertical: 2,
+              ),
               decoration: BoxDecoration(
                 color: title.contains('Pagi')
                     ? AppColors.greenLight
                     : title.contains('Malam')
-                    ? AppColors.primary
-                    : AppColors.surfaceGrey,
+                        ? AppColors.primary
+                        : AppColors.surfaceGrey,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -523,7 +546,12 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
-  Widget _slotItem(String time, String? price, String status, bool hasLabel) {
+  Widget _slotItem(
+    String time,
+    String? price,
+    String status,
+    bool hasLabel,
+  ) {
     Color bg;
     Color border;
     Color textColor;
@@ -554,7 +582,7 @@ class _BookingScreenState extends State<BookingScreen> {
         bg = const Color(0xFFF3F3F3);
         border = AppColors.borderGrey;
         textColor = AppColors.textGrey;
-        statusText = 'Sudah Dipesab • Private';
+        statusText = 'Sudah Dipesan • Private';
         break;
       case 'lock':
         bg = const Color(0xFFF3F3F3);
@@ -581,13 +609,22 @@ class _BookingScreenState extends State<BookingScreen> {
     }
 
     return GestureDetector(
-      onTap: selectable ? () => setState(() => _selectedSlot = time) : null,
+      onTap: selectable
+          ? () => setState(() => _selectedSlot = time)
+          : null,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 8,
+          vertical: 6,
+        ),
         decoration: BoxDecoration(
-          color: _selectedSlot == time ? AppColors.primary : bg,
+          color: _selectedSlot == time
+              ? AppColors.primary
+              : bg,
           border: Border.all(
-            color: _selectedSlot == time ? AppColors.primary : border,
+            color: _selectedSlot == time
+                ? AppColors.primary
+                : border,
           ),
           borderRadius: BorderRadius.circular(8),
         ),
@@ -600,13 +637,20 @@ class _BookingScreenState extends State<BookingScreen> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: _selectedSlot == time ? Colors.white : textColor,
+                color: _selectedSlot == time
+                    ? Colors.white
+                    : textColor,
               ),
             ),
             if (statusText != null)
               Text(
                 statusText,
-                style: const TextStyle(fontSize: 9, color: AppColors.textGrey),
+                style: TextStyle(
+                  fontSize: 9,
+                  color: _selectedSlot == time
+                      ? Colors.white70
+                      : AppColors.textGrey,
+                ),
                 overflow: TextOverflow.ellipsis,
               )
             else if (price != null)
@@ -622,7 +666,10 @@ class _BookingScreenState extends State<BookingScreen> {
             if (status == 'selected' || _selectedSlot == time)
               const Text(
                 'SLOT1',
-                style: TextStyle(fontSize: 8, color: Colors.white70),
+                style: TextStyle(
+                  fontSize: 8,
+                  color: Colors.white70,
+                ),
               ),
           ],
         ),
@@ -656,7 +703,10 @@ class _BookingScreenState extends State<BookingScreen> {
               Spacer(),
               Text(
                 'Opsional',
-                style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+                style: TextStyle(
+                  fontSize: 11,
+                  color: AppColors.textGrey,
+                ),
               ),
             ],
           ),
@@ -669,13 +719,16 @@ class _BookingScreenState extends State<BookingScreen> {
               children: [
                 GestureDetector(
                   onTap: () => setState(
-                    () => _racketCount = (_racketCount - 1).clamp(0, 5),
+                    () => _racketCount =
+                        (_racketCount - 1).clamp(0, 5),
                   ),
                   child: Container(
                     width: 26,
                     height: 26,
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.borderGrey),
+                      border: Border.all(
+                        color: AppColors.borderGrey,
+                      ),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: const Icon(Icons.remove, size: 14),
@@ -693,13 +746,16 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
                 GestureDetector(
                   onTap: () => setState(
-                    () => _racketCount = (_racketCount + 1).clamp(0, 5),
+                    () => _racketCount =
+                        (_racketCount + 1).clamp(0, 5),
                   ),
                   child: Container(
                     width: 26,
                     height: 26,
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.primary),
+                      border: Border.all(
+                        color: AppColors.primary,
+                      ),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: const Icon(
@@ -719,12 +775,16 @@ class _BookingScreenState extends State<BookingScreen> {
             price: '+Rp 95.000 / slop segel',
             badge: '12 Pcs',
             child: GestureDetector(
-              onTap: () => setState(() => _kokSelected = !_kokSelected),
+              onTap: () => setState(
+                () => _kokSelected = !_kokSelected,
+              ),
               child: Container(
                 width: 26,
                 height: 26,
                 decoration: BoxDecoration(
-                  color: _kokSelected ? AppColors.primary : Colors.transparent,
+                  color: _kokSelected
+                      ? AppColors.primary
+                      : Colors.transparent,
                   border: Border.all(
                     color: _kokSelected
                         ? AppColors.primary
@@ -734,7 +794,11 @@ class _BookingScreenState extends State<BookingScreen> {
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: _kokSelected
-                    ? const Icon(Icons.check, size: 14, color: Colors.white)
+                    ? const Icon(
+                        Icons.check,
+                        size: 14,
+                        color: Colors.white,
+                      )
                     : null,
               ),
             ),
@@ -746,15 +810,21 @@ class _BookingScreenState extends State<BookingScreen> {
             price: '+Rp 50.000 / sesi mabar',
             child: Switch(
               value: _wasitSelected,
-              onChanged: (v) => setState(() => _wasitSelected = v),
+              onChanged: (v) => setState(
+                () => _wasitSelected = v,
+              ),
               activeColor: AppColors.primary,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              materialTapTargetSize:
+                  MaterialTapTargetSize.shrinkWrap,
             ),
           ),
           const SizedBox(height: 10),
           const Text(
             'Slot terjamin instan. Bebas reschedule hingga 4 jam sebelum jadwal bermain tanpa penalti.',
-            style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+            style: TextStyle(
+              fontSize: 11,
+              color: AppColors.textGrey,
+            ),
           ),
         ],
       ),
@@ -812,7 +882,10 @@ class _BookingScreenState extends State<BookingScreen> {
               ),
               Text(
                 price,
-                style: const TextStyle(fontSize: 11, color: AppColors.textGrey),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.textGrey,
+                ),
               ),
             ],
           ),
@@ -822,6 +895,7 @@ class _BookingScreenState extends State<BookingScreen> {
     );
   }
 
+  // Tombol menuju halaman pembayaran
   Widget _buildBottomBar(BuildContext context) {
     int totalPrice =
         275000 +
@@ -832,7 +906,12 @@ class _BookingScreenState extends State<BookingScreen> {
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.white,
-        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 8)],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black12,
+            blurRadius: 8,
+          ),
+        ],
       ),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       child: Row(
@@ -842,9 +921,12 @@ class _BookingScreenState extends State<BookingScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  '2 Jam • Lapangan 1(Vinyl)',
-                  style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+                Text(
+                  '2 Jam • ${_courts[_selectedCourt]}',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppColors.textGrey,
+                  ),
                 ),
                 Text(
                   'Rp ${_formatPrice(totalPrice)}',
@@ -856,24 +938,43 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
                 const Text(
                   'Termasuk Sewa Alat & Shuttlecock',
-                  style: TextStyle(fontSize: 10, color: AppColors.textGrey),
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: AppColors.textGrey,
+                  ),
                 ),
               ],
             ),
           ),
           ElevatedButton(
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Booking berhasil! Cek Jadwal Saya'),
-                  backgroundColor: AppColors.primary,
-                ),
-              );
-            },
+            onPressed: _selectedSlot == null
+                ? null
+                : () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => PembayaranScreen(
+                          courtName: _courts[_selectedCourt],
+                          date:
+                              '${_days[_selectedDay]['date']} ${_days[_selectedDay]['month']} 2024',
+                          time: _selectedSlot!,
+                          duration: 2,
+                          courtPrice: 275000,
+                          racketCount: _racketCount,
+                          kokSelected: _kokSelected,
+                          wasitSelected: _wasitSelected,
+                        ),
+                      ),
+                    );
+                  },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              disabledBackgroundColor: Colors.grey.shade400,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 14,
+              ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -882,7 +983,10 @@ class _BookingScreenState extends State<BookingScreen> {
               children: [
                 Text(
                   'Lanjut Bayar',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 SizedBox(width: 4),
                 Icon(Icons.arrow_forward, size: 16),
@@ -897,10 +1001,14 @@ class _BookingScreenState extends State<BookingScreen> {
   String _formatPrice(int price) {
     final s = price.toString();
     final buf = StringBuffer();
+
     for (int i = 0; i < s.length; i++) {
-      if (i > 0 && (s.length - i) % 3 == 0) buf.write('.');
+      if (i > 0 && (s.length - i) % 3 == 0) {
+        buf.write('.');
+      }
       buf.write(s[i]);
     }
+
     return buf.toString();
   }
 }
