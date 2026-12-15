@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'register_screen.dart';
 import 'main_shell.dart';
+import 'admin_login_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -45,6 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               children: [
                 const SizedBox(height: 32),
+
                 // Logo
                 Container(
                   width: 90,
@@ -68,7 +70,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
+
                 const SizedBox(height: 12),
+
                 const Text(
                   'MY SILMA SPORT CENTER ARENA',
                   style: TextStyle(
@@ -78,7 +82,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     letterSpacing: 1.2,
                   ),
                 ),
+
                 const SizedBox(height: 20),
+
                 const Text(
                   'Selamat Datang!',
                   style: TextStyle(
@@ -87,13 +93,17 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: AppColors.textDark,
                   ),
                 ),
+
                 const SizedBox(height: 6),
+
                 const Text(
                   'Sistem Informasi Lapangan & Komunitas Badminton.\nBooking slot & Mabar lebih mudah.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 13, color: AppColors.textGrey),
                 ),
+
                 const SizedBox(height: 32),
+
                 // Form Card
                 Container(
                   decoration: BoxDecoration(
@@ -119,7 +129,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           color: AppColors.textDark,
                         ),
                       ),
+
                       const SizedBox(height: 8),
+
                       TextFormField(
                         controller: _accountCtrl,
                         keyboardType: TextInputType.emailAddress,
@@ -163,7 +175,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         validator: (v) =>
                             v == null || v.isEmpty ? 'Wajib diisi' : null,
                       ),
+
                       const SizedBox(height: 16),
+
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -188,7 +202,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ],
                       ),
+
                       const SizedBox(height: 8),
+
                       TextFormField(
                         controller: _passCtrl,
                         obscureText: _obscure,
@@ -243,11 +259,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         validator: (v) =>
                             v == null || v.isEmpty ? 'Wajib diisi' : null,
                       ),
+
                       const SizedBox(height: 14),
+
                       Row(
                         children: [
                           GestureDetector(
-                            onTap: () => setState(() => _remember = !_remember),
+                            onTap: () =>
+                                setState(() => _remember = !_remember),
                             child: Container(
                               width: 20,
                               height: 20,
@@ -272,7 +291,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   : null,
                             ),
                           ),
+
                           const SizedBox(width: 8),
+
                           const Flexible(
                             child: Text(
                               'Ingat Saya di perangkat ini',
@@ -283,7 +304,9 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ),
                           ),
+
                           const SizedBox(width: 8),
+
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 8,
@@ -318,7 +341,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                 ),
+
                 const SizedBox(height: 20),
+
+                // Tombol Login Pemain
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
@@ -339,13 +365,19 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
+
                 const SizedBox(height: 20),
+
+                // Daftar akun pemain
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Text(
                       'Belum punya akun MySILMA? ',
-                      style: TextStyle(fontSize: 13, color: AppColors.textGrey),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textGrey,
+                      ),
                     ),
                     GestureDetector(
                       onTap: () => Navigator.push(
@@ -365,6 +397,37 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ],
                 ),
+
+                // PEMISAH LOGIN PEMAIN DAN ADMIN
+                const SizedBox(height: 20),
+                const Divider(),
+                const SizedBox(height: 12),
+
+                // Tombol Login Admin GOR
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AdminLoginScreen(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.admin_panel_settings_outlined),
+                    label: const Text('Login Admin GOR'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.primary,
+                      side: const BorderSide(color: AppColors.primary),
+                      minimumSize: const Size(double.infinity, 48),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                ),
+
                 const SizedBox(height: 40),
               ],
             ),

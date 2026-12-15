@@ -15,14 +15,14 @@ class SilmaBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = isMitra
-        ? _mitraItems()
-        : _playerItems();
+    final items = isMitra ? _mitraItems() : _playerItems();
 
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.white,
-        boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 8)],
+        boxShadow: [
+          BoxShadow(color: Colors.black12, blurRadius: 8),
+        ],
       ),
       child: SafeArea(
         child: Padding(
@@ -32,6 +32,7 @@ class SilmaBottomNav extends StatelessWidget {
             children: List.generate(items.length, (i) {
               final item = items[i];
               final selected = i == currentIndex;
+
               return GestureDetector(
                 onTap: () => onTap(i),
                 child: Column(
@@ -40,11 +41,13 @@ class SilmaBottomNav extends StatelessWidget {
                     if (item['badge'] != null)
                       Stack(
                         children: [
-                          Icon(item['icon'] as IconData,
-                              color: selected
-                                  ? AppColors.primary
-                                  : AppColors.textGrey,
-                              size: 24),
+                          Icon(
+                            item['icon'] as IconData,
+                            color: selected
+                                ? AppColors.primary
+                                : AppColors.textGrey,
+                            size: 24,
+                          ),
                           Positioned(
                             right: 0,
                             top: 0,
@@ -57,25 +60,30 @@ class SilmaBottomNav extends StatelessWidget {
                               child: Text(
                                 '${item['badge']}',
                                 style: const TextStyle(
-                                    color: Colors.white, fontSize: 9),
+                                  color: Colors.white,
+                                  fontSize: 9,
+                                ),
                               ),
                             ),
                           ),
                         ],
                       )
                     else
-                      Icon(item['icon'] as IconData,
-                          color: selected
-                              ? AppColors.primary
-                              : AppColors.textGrey,
-                          size: 24),
+                      Icon(
+                        item['icon'] as IconData,
+                        color: selected
+                            ? AppColors.primary
+                            : AppColors.textGrey,
+                        size: 24,
+                      ),
                     const SizedBox(height: 2),
                     Text(
                       item['label'] as String,
                       style: TextStyle(
                         fontSize: 11,
-                        color:
-                            selected ? AppColors.primary : AppColors.textGrey,
+                        color: selected
+                            ? AppColors.primary
+                            : AppColors.textGrey,
                         fontWeight: selected
                             ? FontWeight.bold
                             : FontWeight.normal,
@@ -99,8 +107,8 @@ class SilmaBottomNav extends StatelessWidget {
       ];
 
   List<Map<String, dynamic>> _mitraItems() => [
-        {'icon': Icons.bar_chart_outlined, 'label': 'Ringkasan'},
-        {'icon': Icons.grid_view_outlined, 'label': 'Kelola Slot'},
+        {'icon': Icons.dashboard_outlined, 'label': 'Dashboard'},
+        {'icon': Icons.sports_tennis, 'label': 'Lapangan'},
         {'icon': Icons.inbox_outlined, 'label': 'Pesanan', 'badge': 3},
         {'icon': Icons.settings_outlined, 'label': 'Pengaturan'},
       ];

@@ -12,8 +12,12 @@ import 'mitra_pengaturan_screen.dart';
 import 'login_screen.dart';
 
 class MainShell extends StatefulWidget {
-  final bool isMitra;
-  const MainShell({super.key, this.isMitra = false});
+  final bool isAdmin;
+
+  const MainShell({
+    super.key,
+    this.isAdmin = false,
+  });
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -21,64 +25,67 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _currentIndex = 0;
-  late bool _isMitra;
+  late bool _isAdmin;
 
   @override
   void initState() {
     super.initState();
-    _isMitra = widget.isMitra;
+    _isAdmin = widget.isAdmin;
   }
 
   List<Widget> get _playerScreens => [
-    HomeScreen(
-      onBookingTap: () => setState(() => _currentIndex = 1),
-      onMabarTap: () => setState(() => _currentIndex = 2),
-      onJadwalTap: () => setState(() => _currentIndex = 3),
-    ),
-    const BookingScreen(),
-    const MabarScreen(),
-    const JadwalScreen(),
-  ];
+        HomeScreen(
+          onBookingTap: () => setState(() => _currentIndex = 1),
+          onMabarTap: () => setState(() => _currentIndex = 2),
+          onJadwalTap: () => setState(() => _currentIndex = 3),
+        ),
+        const BookingScreen(),
+        const MabarScreen(),
+        const JadwalScreen(),
+      ];
 
-  List<Widget> get _mitraScreens => [
-    _MitraRingkasanScreen(onSwitchToPlayer: _switchToPlayer),
-    const KelolaSlotScreen(),
-    const PesananScreen(),
-    const MitraPengaturanScreen(),
-  ];
-
-  void _switchToPlayer() {
-    setState(() {
-      _isMitra = false;
-      _currentIndex = 0;
-    });
-  }
-
-  void _switchToMitra() {
-    setState(() {
-      _isMitra = true;
-      _currentIndex = 0;
-    });
-  }
+  List<Widget> get _adminScreens => [
+        _AdminDashboardScreen(
+          onNavigate: (index) {
+            setState(() => _currentIndex = index);
+          },
+        ),
+        const KelolaSlotScreen(),
+        const PesananScreen(),
+        const MitraPengaturanScreen(),
+      ];
 
   @override
   Widget build(BuildContext context) {
-    final screens = _isMitra ? _mitraScreens : _playerScreens;
+    final screens = _isAdmin ? _adminScreens : _playerScreens;
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: _buildAppBar(),
-      body: IndexedStack(index: _currentIndex, children: screens),
+
+      // AppBar putih disembunyikan hanya di Beranda pemain.
+      appBar: (!_isAdmin && _currentIndex == 0)
+          ? null
+          : _buildAppBar(),
+
+      body: IndexedStack(
+        index: _currentIndex,
+        children: screens,
+      ),
+
       bottomNavigationBar: SilmaBottomNav(
         currentIndex: _currentIndex,
-        isMitra: _isMitra,
-        onTap: (i) => setState(() => _currentIndex = i),
+        isMitra: _isAdmin,
+        onTap: (i) {
+          setState(() {
+            _currentIndex = i;
+          });
+        },
       ),
     );
   }
 
   PreferredSizeWidget _buildAppBar() {
-    if (_isMitra) {
+    if (_isAdmin) {
       return AppBar(
         backgroundColor: AppColors.white,
         elevation: 0,
@@ -96,37 +103,30 @@ class _MainShellState extends State<MainShell> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
-                  Icons.sports_tennis,
+                  Icons.admin_panel_settings,
                   color: Colors.white,
-                  size: 18,
+                  size: 20,
                 ),
               ),
               const SizedBox(width: 8),
-              Expanded(
+              const Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            'MYSILMA MITRA',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.textDark,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        SizedBox(width: 6),
-                        _PbsiBadge(),
-                      ],
+                  children: [
+                    Text(
+                      'ADMIN GOR',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textDark,
+                      ),
                     ),
                     Text(
-                      'GOR Cilandak Sport Center',
-                      style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+                      'GOR Bintara Sport Center',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textGrey,
+                      ),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
@@ -159,15 +159,15 @@ class _MainShellState extends State<MainShell> {
               ),
             ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: GestureDetector(
-              onTap: _switchToPlayer,
-              child: const CircleAvatar(
-                radius: 16,
-                backgroundImage: null,
-                backgroundColor: AppColors.greenLight,
-                child: Icon(Icons.person, color: AppColors.primary, size: 18),
+          const Padding(
+            padding: EdgeInsets.only(right: 12),
+            child: CircleAvatar(
+              radius: 16,
+              backgroundColor: AppColors.greenLight,
+              child: Icon(
+                Icons.person,
+                color: AppColors.primary,
+                size: 18,
               ),
             ),
           ),
@@ -198,10 +198,10 @@ class _MainShellState extends State<MainShell> {
               ),
             ),
             const SizedBox(width: 8),
-            Expanded(
+            const Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
                     'MySILMA',
                     style: TextStyle(
@@ -211,7 +211,6 @@ class _MainShellState extends State<MainShell> {
                     ),
                   ),
                   Row(
-                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
                         Icons.location_on_outlined,
@@ -234,37 +233,25 @@ class _MainShellState extends State<MainShell> {
         ),
       ),
       actions: [
-        Stack(
-          children: [
-            IconButton(
-              icon: const Icon(
-                Icons.notifications_outlined,
-                color: AppColors.textDark,
-              ),
-              onPressed: () {},
-            ),
-            Positioned(
-              right: 8,
-              top: 8,
-              child: Container(
-                width: 8,
-                height: 8,
-                decoration: const BoxDecoration(
-                  color: AppColors.redAccent,
-                  shape: BoxShape.circle,
-                ),
-              ),
-            ),
-          ],
+        IconButton(
+          icon: const Icon(
+            Icons.notifications_outlined,
+            color: AppColors.textDark,
+          ),
+          onPressed: () {},
         ),
         Padding(
           padding: const EdgeInsets.only(right: 12),
           child: GestureDetector(
-            onTap: () => _showProfileMenu(),
+            onTap: _showProfileMenu,
             child: const CircleAvatar(
               radius: 16,
               backgroundColor: AppColors.greenLight,
-              child: Icon(Icons.person, color: AppColors.primary, size: 18),
+              child: Icon(
+                Icons.person,
+                color: AppColors.primary,
+                size: 18,
+              ),
             ),
           ),
         ),
@@ -276,35 +263,38 @@ class _MainShellState extends State<MainShell> {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(20),
+        ),
       ),
       builder: (_) => Container(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.borderGrey,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const SizedBox(height: 16),
             const CircleAvatar(
               radius: 32,
               backgroundColor: AppColors.greenLight,
-              child: Icon(Icons.person, color: AppColors.primary, size: 36),
+              child: Icon(
+                Icons.person,
+                color: AppColors.primary,
+                size: 36,
+              ),
             ),
             const SizedBox(height: 8),
             const Text(
-              'Fajar Pratama',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              'Djoko Fezattirta',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const Text(
-              '@fajar.smash • PB Garuda Smashers',
-              style: TextStyle(fontSize: 12, color: AppColors.textGrey),
+              '@djoko.smash • PB Garuda Smashers',
+              style: TextStyle(
+                fontSize: 12,
+                color: AppColors.textGrey,
+              ),
             ),
             const SizedBox(height: 16),
             ListTile(
@@ -313,38 +303,38 @@ class _MainShellState extends State<MainShell> {
                 color: AppColors.primary,
               ),
               title: const Text('Profil Atlet'),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 14),
+              trailing: const Icon(
+                Icons.arrow_forward_ios,
+                size: 14,
+              ),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const ProfilScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const ProfilScreen(),
+                  ),
                 );
               },
             ),
             ListTile(
               leading: const Icon(
-                Icons.business_outlined,
-                color: AppColors.primary,
+                Icons.logout,
+                color: AppColors.redAccent,
               ),
-              title: const Text('Mode GOR Mitra'),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 14),
-              onTap: () {
-                Navigator.pop(context);
-                _switchToMitra();
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.logout, color: AppColors.redAccent),
               title: const Text(
                 'Keluar',
-                style: TextStyle(color: AppColors.redAccent),
+                style: TextStyle(
+                  color: AppColors.redAccent,
+                ),
               ),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushAndRemoveUntil(
                   context,
-                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const LoginScreen(),
+                  ),
                   (_) => false,
                 );
               },
@@ -356,42 +346,16 @@ class _MainShellState extends State<MainShell> {
   }
 }
 
-// ───────── PBSI badge widget ─────────
-class _PbsiBadge extends StatelessWidget {
-  const _PbsiBadge();
+// ==========================================
+// DASHBOARD ADMIN GOR
+// ==========================================
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-      decoration: BoxDecoration(
-        color: AppColors.greenLight,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: AppColors.primary.withOpacity(0.4)),
-      ),
-      child: const Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.verified, color: AppColors.primary, size: 10),
-          SizedBox(width: 2),
-          Text(
-            'PBSI',
-            style: TextStyle(
-              fontSize: 9,
-              color: AppColors.primary,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+class _AdminDashboardScreen extends StatelessWidget {
+  final Function(int) onNavigate;
 
-// ───────── Mitra Ringkasan screen ─────────
-class _MitraRingkasanScreen extends StatelessWidget {
-  final VoidCallback onSwitchToPlayer;
-  const _MitraRingkasanScreen({required this.onSwitchToPlayer});
+  const _AdminDashboardScreen({
+    required this.onNavigate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -400,205 +364,175 @@ class _MitraRingkasanScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Summary banner
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [AppColors.primary, AppColors.primaryDark],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+                colors: [
+                  AppColors.primary,
+                  AppColors.primaryDark,
+                ],
               ),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Text(
-                        'Ringkasan Hari Ini',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ],
+                const Text(
+                  'Dashboard Admin GOR',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 5),
+                const Text(
+                  'Ringkasan aktivitas operasional hari ini',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 11,
+                  ),
+                ),
+                const SizedBox(height: 18),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _statBox('Booking\nMasuk', '17', Colors.white),
+                    _statBox('Booking Masuk', '17'),
                     _dividerW(),
-                    _statBox('Slot\nTersedia', '8', Colors.white70),
+                    _statBox('Slot Tersedia', '8'),
                     _dividerW(),
-                    _statBox(
-                      'Omset\nHari Ini',
-                      'Rp 3,45Jt',
-                      AppColors.goldAccent,
-                    ),
-                    _dividerW(),
-                    _statBox('Okupansi', '87.5%', AppColors.accent),
+                    _statBox('Omzet', 'Rp 3,45 Jt'),
                   ],
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 18),
+                const Text(
+                  'Okupansi Lapangan 87,5%',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                  ),
+                ),
+                const SizedBox(height: 7),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(6),
-                  child: LinearProgressIndicator(
+                  child: const LinearProgressIndicator(
                     value: 0.875,
                     backgroundColor: Colors.white24,
-                    valueColor: const AlwaysStoppedAnimation(AppColors.accent),
-                    minHeight: 6,
+                    valueColor: AlwaysStoppedAnimation(
+                      AppColors.accent,
+                    ),
+                    minHeight: 7,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 14),
-          // Quick actions
+          const SizedBox(height: 18),
           const Text(
-            'Aksi Cepat',
+            'Menu Administrasi',
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 15,
               fontWeight: FontWeight.bold,
               color: AppColors.textDark,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
-                child: _quickCard(
-                  context,
-                  Icons.add_circle_outline,
-                  'Buka Slot\nManual',
+                child: _menuCard(
+                  Icons.sports_tennis,
+                  'Kelola\nLapangan',
                   AppColors.primary,
-                  () {},
+                  () => onNavigate(1),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: _quickCard(
-                  context,
-                  Icons.lock_outline,
-                  'Kunci\nLapangan',
+                child: _menuCard(
+                  Icons.receipt_long_outlined,
+                  'Pesanan\nBooking',
                   AppColors.orangeAccent,
-                  () {},
+                  () => onNavigate(2),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: _quickCard(
-                  context,
-                  Icons.local_offer_outlined,
-                  'Promo\nKilat',
+                child: _menuCard(
+                  Icons.settings_outlined,
+                  'Pengaturan\nGOR',
                   AppColors.accent,
-                  () {},
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _quickCard(
-                  context,
-                  Icons.bar_chart_outlined,
-                  'Laporan\nLengkap',
-                  AppColors.greenBadge,
-                  () {},
+                  () => onNavigate(3),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          // Recent bookings
+          const SizedBox(height: 18),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              Text(
+            children: [
+              const Text(
                 'Booking Terbaru',
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 15,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textDark,
                 ),
               ),
-              Text(
-                'Lihat Semua',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.bold,
+              TextButton(
+                onPressed: () => onNavigate(2),
+                child: const Text(
+                  'Lihat Semua',
+                  style: TextStyle(
+                    color: AppColors.primary,
+                    fontSize: 12,
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          ...List.generate(4, (i) => _bookingItem(context, i)),
-          const SizedBox(height: 14),
-          // Switch to player
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: onSwitchToPlayer,
-              icon: const Icon(
-                Icons.swap_horiz_outlined,
-                color: AppColors.primary,
-              ),
-              label: const Text(
-                'Beralih ke Mode Pemain',
-                style: TextStyle(color: AppColors.primary),
-              ),
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: AppColors.primary),
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-            ),
-          ),
+          const SizedBox(height: 5),
+          ...List.generate(4, (i) => _bookingItem(i)),
+          const SizedBox(height: 16),
         ],
       ),
     );
   }
 
-  Widget _statBox(String label, String value, Color valueColor) {
+  Widget _statBox(String label, String value) {
     return Column(
       children: [
         Text(
           value,
-          style: TextStyle(
-            color: valueColor,
-            fontSize: 15,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
         ),
+        const SizedBox(height: 4),
         Text(
           label,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: Colors.white70, fontSize: 9),
+          style: const TextStyle(
+            color: Colors.white70,
+            fontSize: 9,
+          ),
         ),
       ],
     );
   }
 
   Widget _dividerW() {
-    return Container(width: 1, height: 36, color: Colors.white24);
+    return Container(
+      width: 1,
+      height: 35,
+      color: Colors.white24,
+    );
   }
 
-  Widget _quickCard(
-    BuildContext context,
+  Widget _menuCard(
     IconData icon,
     String label,
     Color color,
@@ -607,23 +541,25 @@ class _MitraRingkasanScreen extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.symmetric(vertical: 15),
         decoration: BoxDecoration(
           color: color.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: color.withOpacity(0.3)),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: color.withOpacity(0.3),
+          ),
         ),
         child: Column(
           children: [
-            Icon(icon, color: color, size: 22),
-            const SizedBox(height: 4),
+            Icon(icon, color: color, size: 25),
+            const SizedBox(height: 7),
             Text(
               label,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 10,
                 color: color,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ],
@@ -632,17 +568,42 @@ class _MitraRingkasanScreen extends StatelessWidget {
     );
   }
 
-  Widget _bookingItem(BuildContext context, int i) {
+  Widget _bookingItem(int i) {
     final names = [
       'Hendra Setiawan',
       'Fajar Praeyco',
       'Komunitas PB Garuda',
       'Siti Rahma',
     ];
-    final courts = ['Lapangan 1', 'Lapangan 2', 'Lapangan 3', 'Lapangan 4'];
-    final times = ['19:00–21:00', '20:00–22:00', '08:00–10:00', '14:00–16:00'];
-    final prices = ['Rp 150.000', 'Rp 170.000', 'Rp 130.000', 'Rp 130.000'];
-    final statuses = ['Menunggu', 'Siap Main', 'Selesai', 'Siap Main'];
+
+    final courts = [
+      'Lapangan 1',
+      'Lapangan 2',
+      'Lapangan 3',
+      'Lapangan 4',
+    ];
+
+    final times = [
+      '19:00–21:00',
+      '20:00–22:00',
+      '08:00–10:00',
+      '14:00–16:00',
+    ];
+
+    final prices = [
+      'Rp 150.000',
+      'Rp 170.000',
+      'Rp 130.000',
+      'Rp 130.000',
+    ];
+
+    final statuses = [
+      'Menunggu',
+      'Siap Main',
+      'Selesai',
+      'Siap Main',
+    ];
+
     final statusColors = [
       AppColors.goldAccent,
       AppColors.greenBadge,
@@ -657,7 +618,10 @@ class _MitraRingkasanScreen extends StatelessWidget {
         color: AppColors.white,
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 4),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 4,
+          ),
         ],
       ),
       child: Row(
@@ -715,7 +679,10 @@ class _MitraRingkasanScreen extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 2,
+                ),
                 decoration: BoxDecoration(
                   color: statusColors[i].withOpacity(0.1),
                   borderRadius: BorderRadius.circular(6),

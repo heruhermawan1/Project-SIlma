@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'pembayaran_berhasil.dart';
@@ -123,9 +124,7 @@ class _MetodePembayaranScreenState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildOrderSummary(),
-
             const SizedBox(height: 20),
-
             const Text(
               'Pilih Metode Pembayaran',
               style: TextStyle(
@@ -134,19 +133,13 @@ class _MetodePembayaranScreenState
                 color: AppColors.textDark,
               ),
             ),
-
             const SizedBox(height: 14),
-
             _buildPaymentSection('QRIS'),
             const SizedBox(height: 16),
-
             _buildPaymentSection('Transfer Bank'),
             const SizedBox(height: 16),
-
             _buildPaymentSection('E-Wallet'),
-
             const SizedBox(height: 20),
-
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
@@ -175,7 +168,6 @@ class _MetodePembayaranScreenState
                 ],
               ),
             ),
-
             const SizedBox(height: 100),
           ],
         ),
@@ -202,16 +194,12 @@ class _MetodePembayaranScreenState
               color: AppColors.textDark,
             ),
           ),
-
           const SizedBox(height: 14),
-
           _summaryRow('Lapangan', widget.courtName),
           _summaryRow('Tanggal', widget.date),
           _summaryRow('Waktu', widget.time),
           _summaryRow('Durasi', '${widget.duration} Jam'),
-
           const Divider(height: 24),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -289,9 +277,7 @@ class _MetodePembayaranScreenState
               color: AppColors.textDark,
             ),
           ),
-
           const SizedBox(height: 10),
-
           ...methods.map((method) {
             final selected = _selectedMethod == method['name'];
 
@@ -332,9 +318,7 @@ class _MetodePembayaranScreenState
                         size: 23,
                       ),
                     ),
-
                     const SizedBox(width: 12),
-
                     Expanded(
                       child: Column(
                         crossAxisAlignment:
@@ -359,7 +343,6 @@ class _MetodePembayaranScreenState
                         ],
                       ),
                     ),
-
                     Icon(
                       selected
                           ? Icons.radio_button_checked
@@ -405,7 +388,8 @@ class _MetodePembayaranScreenState
                   time: widget.time,
                   duration: widget.duration,
                   paymentMethod: _selectedMethod,
-                  transactionId: 'TRX-${DateTime.now().millisecondsSinceEpoch}',
+                  transactionId:
+                      'TRX-${DateTime.now().millisecondsSinceEpoch}',
                 ),
               ),
             );
